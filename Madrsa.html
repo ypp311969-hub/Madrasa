@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ഇഹ്‌യാഉൽഉലൂം മദ്രസ - മീലാദ് ഫെസ്റ്റ്</title>
+    
+    <!-- Google Malayalam Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- html2canvas Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', sans-serif;
+        }
+
+        body { 
+            background: #090d16; 
+            color: #f0f4f8;
+            padding: 20px; 
+            text-align: center; 
+            margin: 0;
+            padding-bottom: 120px;
+        }
+        
+        /* 1. സ്കോർബോർഡ് പോസ്റ്റർ */
+        #scoreboard-capture {
+            background: linear-gradient(135deg, #0b1329 0%, #172a4d 50%, #0a1122 100%);
+            padding: 45px 35px 35px 35px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            border: 2px solid #00f2fe;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.25);
+            position: relative;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-title {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 35px;
+            backdrop-filter: blur(8px);
+        }
+        .header-title h1 { 
+            margin: 0; 
+            font-size: 30px; 
+            font-weight: 900;
+            color: #ffffff; 
+            text-shadow: 0 2px 8px rgba(0, 242, 254, 0.5);
+            letter-spacing: 1px;
+        }
+        .header-title p { 
+            margin: 6px 0 0 0; 
+            font-size: 19px; 
+            color: #00f2fe;
+            font-weight: 700;
+        }
+
+        .scoreboard { 
+            display: flex; 
+            justify-content: center; 
+            gap: 25px; 
+            flex-wrap: wrap;
+        }
+        .team { 
+            padding: 22px; 
+            border-radius: 18px; 
+            width: 180px; 
+            font-size: 26px; 
+            font-weight: 900; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6); 
+            transition: transform 0.3s, order 0.3s;
+            position: relative;
+        }
+        .team span.score-num { font-size: 52px; display: block; margin-top: 5px; font-weight: 900; }
+        
+        /* കിരീടത്തിനുള്ള സ്റ്റൈൽ */
+        .crown {
+            position: absolute;
+            top: -42px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 36px;
+            display: none;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+            animation: crownFloat 1.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes crownFloat {
+            from { transform: translateX(-50%) translateY(0); }
+            to { transform: translateX(-50%) translateY(-6px); }
+        }
+
+        .safa { 
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%); 
+            color: #ffffff; 
+            border: 2px solid #34d399; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .marwa { 
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); 
+            color: #ffffff; 
+            border: 2px solid #fbbf24; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* ബട്ടണുകൾ */
+        .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        
+        .poster-btn {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+            transition: all 0.2s;
+        }
+        .poster-btn:hover { transform: translateY(-2px); }
+
+        .backup-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            color: white;
+            border: 1px solid #818cf8;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .form-container { 
+            background: #111827; 
+            padding: 28px; 
+            border-radius: 20px; 
+            max-width: 850px; 
+            margin: 25px auto; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7); 
+            text-align: left; 
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .form-container h3 { 
+            margin-top: 0; 
+            color: #00f2fe; 
+            text-align: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            padding-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .form-row { display: flex; gap: 15px; margin-bottom: 18px; flex-wrap: wrap; }
+        .form-group { flex: 1; min-width: 180px; }
+        .form-group-sm { flex: 0 0 160px; min-width: 130px; }
+        
+        label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 8px; color: #9ca3af;}
+        select, input[type="text"], input[type="number"] { 
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #1f2937; box-sizing: border-box; font-size: 15px; background: #0b0f19; color: #fff;
+        }
+        select:focus, input:focus { outline: none; border-color: #00f2fe; box-shadow: 0 0 8px rgba(0,242,254,0.3); }
+        
+        .participant-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #1f2937;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #374151;
+            flex-wrap: wrap;
+        }
+        .participant-row .rank-select { width: 22%; min-width: 110px; font-weight: bold; color: #38bdf8;}
+        .participant-row .team-select { width: 20%; min-width: 90px; font-weight: bold;}
+        .participant-row input[type="text"] { flex: 1; min-width: 140px; }
+        .participant-row input[type="number"] { width: 18%; min-width: 75px; }
+        
+        .remove-btn {
+            width: 40px; background: #371b22; color: #f87171; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center;
+        }
+        .remove-btn:hover { background: #ef4444; color: #fff; }
+
+        .add-row-btn {
+            background-color: #064e3b; color: #34d399; border: 1px solid #10b981; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; margin-bottom: 20px; display: inline-block; transition: 0.2s;
+        }
+        .add-row-btn:hover { background-color: #10b981; color: #fff; }
+
+        .submit-btn { 
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%); color: white; cursor: pointer; font-weight: bold; border: none; padding: 16px; font-size: 18px; flex: 1; border-radius: 10px; transition: 0.3s; min-width: 200px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .download-single-btn {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; cursor: pointer; font-weight: bold; border: none; padding: 16px; font-size: 18px; flex: 1; border-radius: 10px; transition: 0.3s; min-width: 200px; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+        }
+
+        .reset-btn {
+            background: #3f181c; color: #f87171; border: 1px solid #ef4444; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s;
+        }
+        .reset-btn:hover { background: #ef4444; color: #fff; }
+        
+        /* 2. ടേബിൾ & മാർക്ക് ലിസ്റ്റ് പോസ്റ്റർ ഭാഗം */
+        #marklist-capture {
+            background: #111827;
+            padding: 25px;
+            border-radius: 16px;
+            max-width: 1100px;
+            margin: 35px auto 10px auto;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 12px; overflow: hidden; white-space: nowrap; }
+        th, td { padding: 14px; border-bottom: 1px solid #1f2937; text-align: center; }
+        th { background-color: #1e293b; color: #00f2fe; font-size: 15px; }
+        tr:hover { background-color: #1f2937; }
+
+        .action-btn-edit {
+            background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-right: 4px; font-weight: bold;
+        }
+        .action-btn-delete {
+            background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;
+        }
+        
+        .bottom-total { position: fixed; bottom: 0; left: 0; width: 100%; background-color: #030712; color: white; padding: 15px 0; display: flex; justify-content: center; align-items: center; gap: 25px; font-size: 22px; font-weight: bold; box-shadow: 0 -4px 20px rgba(0,0,0,0.9); flex-wrap: wrap; z-index: 100; border-top: 1px solid #1f2937; }
+        .bottom-team { padding: 8px 25px; border-radius: 10px; }
+        .bg-safa { background-color: #059669; color: white; }
+        .bg-marwa { background-color: #d97706; color: white; }
+
+        /* എഡിറ്റ് മൊഡാൽ വിൻഡോ */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: #111827; padding: 25px; border-radius: 18px; border: 2px solid #00f2fe; width: 90%; max-width: 480px; color: white; text-align: left; box-shadow: 0 10px 30px rgba(0,242,254,0.3);
+        }
+        .modal-header {
+            font-size: 20px; font-weight: bold; color: #00f2fe; margin-bottom: 15px; border-bottom: 1px solid #374151; padding-bottom: 10px;
+        }
+
+        /* സയാൻ-ബ്ലൂ പ്രീമിയം പോസ്റ്റർ ഡിസൈൻ */
+        #single-result-poster {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 650px;
+            background: linear-gradient(135deg, #091325 0%, #16294a 50%, #0a1120 100%);
+            border: 3px solid #00f2fe;
+            padding: 35px;
+            border-radius: 24px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.9);
+        }
+        .poster-header-box {
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(5px);
+        }
+        .poster-main-title {
+            color: #ffffff;
+            margin: 0;
+            font-size: 32px;
+            font-weight: 900;
+            text-shadow: 0 3px 10px rgba(0, 242, 254, 0.4);
+            letter-spacing: 1px;
+        }
+        .poster-sub-title {
+            color: #00f2fe;
+            margin: 10px 0 14px 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 242, 254, 0.3);
+        }
+        .poster-event-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 8px 26px;
+            border-radius: 30px;
+            font-size: 21px;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+            border: 1px solid #38bdf8;
+        }
+        .poster-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            margin-bottom: 22px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .poster-table th { 
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); 
+            color: #ffffff; 
+            padding: 14px 10px; 
+            font-size: 17px; 
+            font-weight: 800;
+        }
+        .poster-table td { 
+            padding: 14px 10px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            font-size: 18px; 
+            font-weight: 600;
+        }
+        .poster-event-summary {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+        .summary-title {
+            font-size: 17px;
+            color: #93c5fd;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .summary-teams {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .summary-team-box {
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 900;
+            flex: 1;
+            max-width: 220px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .safa-box {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #ffffff;
+            border: 1px solid #34d399;
+        }
+        .marwa-box {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+            color: #ffffff;
+            border: 1px solid #fbbf24;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- പോയിന്റ് നില പോസ്റ്റർ -->
+    <div id="scoreboard-capture">
+        <div class="header-title">
+            <h1>ഇഹ്‌യാഉൽഉലൂം മദ്രസ</h1>
+            <p>മീലാദ് ഫെസ്റ്റ് - ടീം പോയിന്റ് നില</p>
+        </div>
+
+        <div class="scoreboard" id="scoreboard-container">
+            <div class="team safa" id="team-safa">
+                <span class="crown" id="safa-crown">👑</span>
+                സഫ <span class="score-num" id="safa-score">0</span>
+            </div>
+            <div class="team marwa" id="team-marwa">
+                <span class="crown" id="marwa-crown">👑</span>
+                മർവ്വ <span class="score-num" id="marwa-score">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- പോയിന്റ് നില പോസ്റ്റർ ഡൗൺലോഡ് ബട്ടൺ -->
+    <button class="poster-btn" onclick="downloadScoreboardPoster()">📸 പോയിന്റ് നില പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക (Scoreboard)</button>
+
+    <!-- ഫലം നൽകാനുള്ള ഫോം -->
+    <div class="form-container">
+        <h3>ഫലം രേഖപ്പെടുത്തുക</h3>
+        
+        <div class="form-row">
+            <div class="form-group form-group-sm">
+                <label>റിസൾട്ട്</label>
+                <input type="number" id="itemNumberInput" placeholder="No." min="1">
+            </div>
+
+            <div class="form-group">
+                <label>വിഭാഗം (Category)</label>
+                <select id="categorySelect" onchange="updateEventOptions()">
+                    <option value="">വിഭാഗം തിരഞ്ഞെടുക്കുക</option>
+                    <optgroup label="കിഡ്സ് (Kids)">
+                        <option value="kids_boys">കിഡ്സ് - ബോയ്സ്</option>
+                        <option value="kids_girls">കിഡ്സ് - ഗേൾസ്</option>
+                    </optgroup>
+                    <optgroup label="സബ് ജൂനിയർ (Sub Junior)">
+                        <option value="sub_junior_boys">സബ് ജൂനിയർ - ബോയ്സ്</option>
+                        <option value="sub_junior_girls">സബ് ജൂനിയർ - ഗേൾസ്</option>
+                    </optgroup>
+                    <optgroup label="ജൂനിയർ (Junior)">
+                        <option value="junior_boys">ജൂനിയർ - ബോയ്സ്</option>
+                        <option value="junior_girls">ജൂനിയർ - ഗേൾസ്</option>
+                    </optgroup>
+                    <optgroup label="സീനിയർ (Senior)">
+                        <option value="senior_boys">സീനിയർ - ബോയ്സ്</option>
+                        <option value="senior_girls">സീനിയർ - ഗേൾസ്</option>
+                    </optgroup>
+                    <optgroup label="പൊതുവിഭാഗം (General)">
+                        <option value="general">ജനറൽ (ഗ്രൂപ്പ് മത്സരങ്ങൾ)</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>മത്സരം (Event)</label>
+                <select id="eventSelect">
+                    <option value="">മത്സരം തിരഞ്ഞെടുക്കുക</option>
+                </select>
+            </div>
+        </div>
+
+        <label>വിജയികളുടെ വിവരങ്ങൾ:</label>
+        <div id="participants-container">
+            <div class="participant-row">
+                <select class="rank-select">
+                    <option value="ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്">ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്</option>
+                    <option value="ഫസ്റ്റ്">ഫസ്റ്റ്</option>
+                    <option value="രണ്ടാം സ്ഥാനം">രണ്ടാം സ്ഥാനം</option>
+                    <option value="മൂന്നാം സ്ഥാനം">മൂന്നാം സ്ഥാനം</option>
+                    <option value="A ഗ്രേഡ്">A ഗ്രേഡ്</option>
+                    <option value="B ഗ്രേഡ്">B ഗ്രേഡ്</option>
+                    <option value="Others">Others</option>
+                </select>
+                <select class="team-select">
+                    <option value="സഫ">സഫ</option>
+                    <option value="മർവ്വ">മർവ്വ</option>
+                </select>
+                <input type="text" class="student-name" placeholder="വിദ്യാർത്ഥിയുടെ പേര്">
+                <input type="number" class="score-input" placeholder="പോയിന്റ്" min="0" max="100">
+                <button type="button" class="remove-btn" onclick="removeRow(this)">✕</button>
+            </div>
+        </div>
+
+        <button type="button" class="add-row-btn" onclick="addParticipantRow()">+ കൂടുതൽ കുട്ടികളെ ചേർക്കുക</button>
+
+        <div class="btn-group">
+            <button class="submit-btn" onclick="addResult()">💾 സേവ് ചെയ്യുക</button>
+            <button class="download-single-btn" onclick="downloadLastEventPoster()">📥 ഈ മത്സരത്തിന്റെ പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക</button>
+        </div>
+    </div>
+
+    <!-- മുഴുവൻ മാർക്ക് ലിസ്റ്റ് കാണിക്കുന്ന ഭാഗം -->
+    <div id="marklist-capture">
+        <h3 style="color: #00f2fe; margin-top: 0; font-size: 22px;">മത്സര ഫലങ്ങൾ (മാർക്ക് ലിസ്റ്റ്)</h3>
+        <div class="table-responsive">
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>റിസൾട്ട്</th>
+                        <th>വിഭാഗം</th>
+                        <th>മത്സരം</th>
+                        <th>സ്ഥാനം</th>
+                        <th>ടീം</th>
+                        <th>പേര്</th>
+                        <th>പോയിന്റ്</th>
+                        <th>പ്രവർത്തനം</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ഡാറ്റ ഇവിടെ വരും -->
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 15px; text-align: center;">
+            <button id="toggle-more-btn" class="poster-btn" style="display: none;" onclick="toggleShowAll()">കൂടുതൽ കാണുക (Show More) ▼</button>
+        </div>
+    </div>
+
+    <div class="btn-group" style="margin-bottom: 25px;">
+        <button class="poster-btn" onclick="downloadMarklistPoster()">📄 മുഴുവൻ മാർക്ക് ലിസ്റ്റ് പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക</button>
+        <button class="backup-btn" onclick="exportData()">📤 ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്യുക (Export JSON)</button>
+        <button class="backup-btn" onclick="document.getElementById('importFile').click()">📥 ബാക്കപ്പ് ഫയൽ അപ്‌ലോഡ് ചെയ്യുക (Import JSON)</button>
+        <input type="file" id="importFile" style="display:none" onchange="importData(event)" accept=".json">
+        <button class="reset-btn" onclick="resetAllData()">🔄 ഡാറ്റ റീസെറ്റ് ചെയ്യുക (Reset All)</button>
+    </div>
+
+    <!-- അടിയിലെ ടോട്ടൽ ബാർ -->
+    <div class="bottom-total">
+        <div class="bottom-team bg-safa">സഫ: <span id="total-safa">0</span></div>
+        <div class="bottom-team bg-marwa">മർവ്വ: <span id="total-marwa">0</span></div>
+    </div>
+
+    <!-- എഡിറ്റ് ചെയ്യാനുള്ള മൊഡാൽ വിൻഡോ -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">ഫലം എഡിറ്റ് ചെയ്യുക</div>
+            <div style="margin-bottom: 12px;">
+                <label>റിസൾട്ട് നമ്പർ:</label>
+                <input type="number" id="editItemNumber" style="width:100%; margin-top:5px;">
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label>സ്ഥാനം:</label>
+                <select id="editPosition" style="width:100%; margin-top:5px;">
+                    <option value="ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്">ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്</option>
+                    <option value="ഫസ്റ്റ്">ഫസ്റ്റ്</option>
+                    <option value="രണ്ടാം സ്ഥാനം">രണ്ടാം സ്ഥാനം</option>
+                    <option value="മൂന്നാം സ്ഥാനം">മൂന്നാം സ്ഥാനം</option>
+                    <option value="A ഗ്രേഡ്">A ഗ്രേഡ്</option>
+                    <option value="B ഗ്രേഡ്">B ഗ്രേഡ്</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label>ടീം:</label>
+                <select id="editTeam" style="width:100%; margin-top:5px;">
+                    <option value="സഫ">സഫ</option>
+                    <option value="മർവ്വ">മർവ്വ</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label>പേര്:</label>
+                <input type="text" id="editStudentName" style="width:100%; margin-top:5px;">
+            </div>
+            <div style="margin-bottom: 18px;">
+                <label>പോയിന്റ്:</label>
+                <input type="number" id="editScore" style="width:100%; margin-top:5px;" min="0">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button style="background: #374151; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer;" onclick="closeEditModal()">ക്ലോസ്</button>
+                <button style="background: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold;" onclick="saveEdit()">സേവ് ചെയ്യുക</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- സിംഗിൾ റിസൾട്ട് പോസ്റ്റർ ടെംപ്ലേറ്റ് -->
+    <div id="single-result-poster">
+        <div class="poster-header-box">
+            <h1 class="poster-main-title">ഇഹ്‌യാഉൽഉലൂം മദ്രസ</h1>
+            <h2 class="poster-sub-title">Result: <span id="poster-item-no">-</span></h2>
+            <div id="poster-event-title" class="poster-event-badge">വിഭാഗം - മത്സരം</div>
+        </div>
+
+        <table class="poster-table">
+            <thead>
+                <tr>
+                    <th>സ്ഥാനം</th>
+                    <th>പേര്</th>
+                    <th>ടീം</th>
+                    <th>പോയിന്റ്</th>
+                </tr>
+            </thead>
+            <tbody id="poster-table-body">
+            </tbody>
+        </table>
+
+        <div class="poster-event-summary">
+            <div class="summary-title">ഈ മത്സരത്തിലെ ടീം പോയിന്റുകൾ:</div>
+            <div class="summary-teams">
+                <div class="summary-team-box safa-box">സഫ: <span id="poster-safa-score">0</span></div>
+                <div class="summary-team-box marwa-box">മർവ്വ: <span id="poster-marwa-score">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const eventsData = {
+            kids_boys: ["ഖുർആൻ പാരായണം", "ബാങ്ക് വിളി", "ആക്ഷൻ സോങ്", "കവിത ആലാപനം", "ചിത്രരചന (പെൻസിൽ)", "കളറിങ്", "പദനിർമ്മാണം"],
+            kids_girls: ["ഖുർആൻ പാരായണം", "ആക്ഷൻ സോങ്", "കവിത ആലാപനം", "കഥ പറയൽ", "ചിത്രരചന (പെൻസിൽ)", "കളറിങ്", "പദനിർമ്മാണം"],
+            sub_junior_boys: ["ഖുർആൻ പാരായണം", "ബാങ്ക് വിളി", "പ്രസംഗം", "ഗാനം", "ചിത്രരചന (പെൻസിൽ)", "ചിത്രരചന (ജലച്ഛായം)"],
+            sub_junior_girls: ["ഖുർആൻ പാരായണം", "പ്രസംഗം", "കവിത ആലാപനം", "കഥ പറയൽ", "ചിത്രരചന (പെൻസിൽ)", "ചിത്രരചന (ജലച്ഛായം)", "അറബിക് കൈയ്യെഴുത്ത്", "ക്വിസ്"],
+            junior_boys: ["ഖുർആൻ പാരായണം", "ബാങ്ക് വിളി", "പ്രസംഗം (മലയാളം)", "പ്രസംഗം (അറബിക്)", "ഗാനം", "ചിത്രരചന (പെൻസിൽ)", "ചിത്രരചന (ജലച്ഛായം)"],
+            junior_girls: ["ചിത്രരചന (പെൻസിൽ)", "ചിത്രരചന (ജലച്ഛായം)", "ഖുർആൻ പാരായണം", "പ്രസംഗം (മലയാളം)", "പ്രസംഗം (അറബിക്)", "കവിത ആലാപനം", "അറബിക് കൈയ്യെഴുത്ത്", "ക്വിസ്"],
+            senior_boys: ["ഖുർആൻ പാരായണം", "ബാങ്ക് വിളി", "പ്രസംഗം", "ഗാനം", "ഉപന്യാസ രചന", "ക്വിസ്", "അറബി കൈയ്യെഴുത്ത്"],
+            senior_girls: ["ഖുർആൻ പാരായണം", "പ്രസംഗം", "കവിത ആലാപനം", "ഉപന്യാസ രചന", "ചിത്രരചന (പെൻസിൽ)", "ചിത്രരചന (ജലച്ഛായം)", "അറബി കൈയ്യെഴുത്ത്", "കാലിഗ്രാഫി", "പോസ്റ്റർ ഡിസൈനിങ്"],
+            general: ["ഗ്രൂപ്പ് സോങ്", "മാപ്പിളപ്പാട്ട്", "ബുർദ ആലാപനം", "മൗലിദ് ആലാപനം", "ഡഫ് മുട്ട്"]
+        };
+
+        let totalSafa = 0;
+        let totalMarwa = 0;
+        let resultsList = JSON.parse(localStorage.getItem("resultsList")) || [];
+        let lastItemNumber = localStorage.getItem("lastItemNumber") || "";
+        let lastEventTitle = localStorage.getItem("lastEventTitle") || "";
+        let lastEventRows = JSON.parse(localStorage.getItem("lastEventRows")) || [];
+        let currentEditIndex = null;
+        let isExpanded = false;
+
+        window.onload = function() {
+            recalculateTotals();
+            updateUI();
+        };
+
+        function recalculateTotals() {
+            totalSafa = resultsList.reduce((sum, item) => item.team === "സഫ" ? sum + (parseInt(item.score) || 0) : sum, 0);
+            totalMarwa = resultsList.reduce((sum, item) => item.team === "മർവ്വ" ? sum + (parseInt(item.score) || 0) : sum, 0);
+            localStorage.setItem("totalSafa", totalSafa);
+            localStorage.setItem("totalMarwa", totalMarwa);
+        }
+
+        function updateEventOptions() {
+            const category = document.getElementById("categorySelect").value;
+            const eventSelect = document.getElementById("eventSelect");
+            eventSelect.innerHTML = '<option value="">മത്സരം തിരഞ്ഞെടുക്കുക</option>';
+
+            if (category && eventsData[category]) {
+                eventsData[category].forEach(event => {
+                    const option = document.createElement("option");
+                    option.value = event;
+                    option.textContent = event;
+                    eventSelect.appendChild(option);
+                });
+            }
+        }
+
+        function addParticipantRow() {
+            const container = document.getElementById("participants-container");
+            const row = document.createElement("div");
+            row.className = "participant-row";
+            row.innerHTML = `
+                <select class="rank-select">
+                    <option value="ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്">ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്</option>
+                    <option value="ഫസ്റ്റ്">ഫസ്റ്റ്</option>
+                    <option value="രണ്ടാം സ്ഥാനം">രണ്ടാം സ്ഥാനം</option>
+                    <option value="മൂന്നാം സ്ഥാനം">മൂന്നാം സ്ഥാനം</option>
+                    <option value="A ഗ്രേഡ്">A ഗ്രേഡ്</option>
+                    <option value="B ഗ്രേഡ്">B ഗ്രേഡ്</option>
+                    <option value="Others">Others</option>
+                </select>
+                <select class="team-select">
+                    <option value="സഫ">സഫ</option>
+                    <option value="മർവ്വ">മർവ്വ</option>
+                </select>
+                <input type="text" class="student-name" placeholder="വിദ്യാർത്ഥിയുടെ പേര്">
+                <input type="number" class="score-input" placeholder="പോയിന്റ്" min="0" max="100">
+                <button type="button" class="remove-btn" onclick="removeRow(this)">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeRow(btn) {
+            const container = document.getElementById("participants-container");
+            if (container.children.length > 1) {
+                btn.parentElement.remove();
+            } else {
+                alert("കുറഞ്ഞത് ഒരു നിരയെങ്കിലും വേണം!");
+            }
+        }
+
+        function addResult() {
+            const itemNumber = document.getElementById("itemNumberInput").value.trim();
+            const categorySelect = document.getElementById("categorySelect");
+            const eventSelect = document.getElementById("eventSelect");
+
+            if (!itemNumber) {
+                alert("ദയവായി റിസൾട്ട് നമ്പർ നൽകുക.");
+                return;
+            }
+
+            if (!categorySelect.value || !eventSelect.value) {
+                alert("ദയവായി വിഭാഗവും മത്സരവും തിരഞ്ഞെടുക്കുക.");
+                return;
+            }
+
+            const categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+            const event = eventSelect.value;
+            const rows = document.querySelectorAll(".participant-row");
+
+            let addedAny = false;
+            let currentEventRows = [];
+            let isValid = true;
+
+            rows.forEach(row => {
+                const position = row.querySelector(".rank-select").value;
+                const team = row.querySelector(".team-select").value;
+                const name = row.querySelector(".student-name").value.trim();
+                const scoreVal = row.querySelector(".score-input").value;
+                const score = parseInt(scoreVal);
+
+                if (name !== "" || scoreVal !== "") {
+                    if (name === "") {
+                        alert("വിദ്യാർത്ഥിയുടെ പേര് നൽകുക!");
+                        isValid = false;
+                        return;
+                    }
+                    if (isNaN(score) || score < 0) {
+                        alert("സാധുവായ പോയിന്റ് നൽകുക!");
+                        isValid = false;
+                        return;
+                    }
+
+                    addedAny = true;
+                    const newItem = { itemNumber, categoryText, event, position, team, name, score };
+                    resultsList.push(newItem);
+                    currentEventRows.push({ position, team, name, score });
+                }
+            });
+
+            if (!isValid) return;
+
+            if (!addedAny) {
+                alert("ദയവായി കുറഞ്ഞത് ഒരു കുട്ടിയുടെയെങ്കിലും പേരും പോയിന്റും നൽകുക.");
+                return;
+            }
+
+            localStorage.setItem("resultsList", JSON.stringify(resultsList));
+            recalculateTotals();
+            
+            lastItemNumber = itemNumber;
+            lastEventTitle = `${categoryText} - ${event}`;
+            lastEventRows = currentEventRows;
+            
+            localStorage.setItem("lastItemNumber", lastItemNumber);
+            localStorage.setItem("lastEventTitle", lastEventTitle);
+            localStorage.setItem("lastEventRows", JSON.stringify(lastEventRows));
+
+            updateUI();
+            alert("ഫലങ്ങൾ വിജയകരമായി സേവ് ചെയ്തു!");
+
+            document.getElementById("itemNumberInput").value = "";
+            document.getElementById("participants-container").innerHTML = `
+                <div class="participant-row">
+                    <select class="rank-select">
+                        <option value="ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്">ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്</option>
+                        <option value="ഫസ്റ്റ്">ഫസ്റ്റ്</option>
+                        <option value="രണ്ടാം സ്ഥാനം">രണ്ടാം സ്ഥാനം</option>
+                        <option value="മൂന്നാം സ്ഥാനം">മൂന്നാം സ്ഥാനം</option>
+                        <option value="A ഗ്രേഡ്">A ഗ്രേഡ്</option>
+                        <option value="B ഗ്രേഡ്">B ഗ്രേഡ്</option>
+                        <option value="Others">Others</option>
+                    </select>
+                    <select class="team-select">
+                        <option value="സഫ">സഫ</option>
+                        <option value="മർവ്വ">മർവ്വ</option>
+                    </select>
+                    <input type="text" class="student-name" placeholder="വിദ്യാർത്ഥിയുടെ പേര്">
+                    <input type="number" class="score-input" placeholder="പോയിന്റ്" min="0" max="100">
+                    <button type="button" class="remove-btn" onclick="removeRow(this)">✕</button>
+                </div>
+            `;
+        }
+
+        function toggleShowAll() {
+            isExpanded = !isExpanded;
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById("safa-score").innerText = totalSafa;
+            document.getElementById("marwa-score").innerText = totalMarwa;
+            document.getElementById("total-safa").innerText = totalSafa;
+            document.getElementById("total-marwa").innerText = totalMarwa;
+
+            const safaCard = document.getElementById("team-safa");
+            const marwaCard = document.getElementById("team-marwa");
+            const safaCrown = document.getElementById("safa-crown");
+            const marwaCrown = document.getElementById("marwa-crown");
+
+            if (totalSafa > totalMarwa) {
+                safaCard.style.order = "1";
+                marwaCard.style.order = "2";
+                safaCrown.style.display = "block";
+                marwaCrown.style.display = "none";
+            } else if (totalMarwa > totalSafa) {
+                marwaCard.style.order = "1";
+                safaCard.style.order = "2";
+                marwaCrown.style.display = "block";
+                safaCrown.style.display = "none";
+            } else {
+                safaCard.style.order = "1";
+                marwaCard.style.order = "2";
+                safaCrown.style.display = "none";
+                marwaCrown.style.display = "none";
+            }
+
+            const tbody = document.getElementById("resultsTable").querySelector("tbody");
+            tbody.innerHTML = "";
+            
+            const limit = isExpanded ? resultsList.length : 5;
+            resultsList.forEach((item, index) => {
+                if (index < limit) {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><strong>${item.itemNumber || '-'}</strong></td>
+                        <td>${item.categoryText}</td>
+                        <td>${item.event}</td>
+                        <td>${item.position || '-'}</td>
+                        <td>${item.team}</td>
+                        <td>${item.name}</td>
+                        <td>${item.score}</td>
+                        <td>
+                            <button class="action-btn-edit" onclick="openEditModal(${index})">✏️ എഡിറ്റ്</button>
+                            <button class="action-btn-delete" onclick="deleteResult(${index})">🗑️ ഡിലീറ്റ്</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+
+            const toggleBtn = document.getElementById("toggle-more-btn");
+            if (resultsList.length > 5) {
+                toggleBtn.style.display = "inline-block";
+                toggleBtn.innerText = isExpanded 
+                    ? "കുറച്ച് കാണുക (Show Less) ▲" 
+                    : `കൂടുതൽ കാണുക (More - ${resultsList.length - 5} ഫലങ്ങൾ കൂടി) ▼`;
+            } else {
+                toggleBtn.style.display = "none";
+            }
+
+            if (lastEventTitle) {
+                document.getElementById("poster-item-no").innerText = lastItemNumber || "-";
+                document.getElementById("poster-event-title").innerText = lastEventTitle;
+                const posterTbody = document.getElementById("poster-table-body");
+                posterTbody.innerHTML = "";
+                
+                let eventSafaScore = 0;
+                let eventMarwaScore = 0;
+
+                lastEventRows.forEach(item => {
+                    const ptr = document.createElement("tr");
+                    ptr.innerHTML = `
+                        <td><strong>${item.position || '-'}</strong></td>
+                        <td>${item.name}</td>
+                        <td>${item.team}</td>
+                        <td>${item.score}</td>
+                    `;
+                    posterTbody.appendChild(ptr);
+
+                    if (item.team === "സഫ") eventSafaScore += item.score;
+                    if (item.team === "മർവ്വ") eventMarwaScore += item.score;
+                });
+
+                document.getElementById("poster-safa-score").innerText = eventSafaScore;
+                document.getElementById("poster-marwa-score").innerText = eventMarwaScore;
+            }
+        }
+
+        function openEditModal(index) {
+            currentEditIndex = index;
+            const item = resultsList[index];
+            document.getElementById("editItemNumber").value = item.itemNumber || "";
+            document.getElementById("editPosition").value = item.position || "ഫസ്റ്റ് വിത്ത് A ഗ്രേഡ്";
+            document.getElementById("editTeam").value = item.team || "സഫ";
+            document.getElementById("editStudentName").value = item.name || "";
+            document.getElementById("editScore").value = item.score || 0;
+            document.getElementById("editModal").style.display = "flex";
+        }
+
+        function closeEditModal() {
+            document.getElementById("editModal").style.display = "none";
+            currentEditIndex = null;
+        }
+
+        function saveEdit() {
+            if (currentEditIndex === null) return;
+            const name = document.getElementById("editStudentName").value.trim();
+            const scoreVal = document.getElementById("editScore").value;
+            const score = parseInt(scoreVal);
+
+            if (!name) {
+                alert("വിദ്യാർത്ഥിയുടെ പേര് നൽകുക!");
+                return;
+            }
+            if (isNaN(score) || score < 0) {
+                alert("സാധുവായ പോയിന്റ് നൽകുക!");
+                return;
+            }
+
+            resultsList[currentEditIndex].itemNumber = document.getElementById("editItemNumber").value.trim();
+            resultsList[currentEditIndex].position = document.getElementById("editPosition").value;
+            resultsList[currentEditIndex].team = document.getElementById("editTeam").value;
+            resultsList[currentEditIndex].name = name;
+            resultsList[currentEditIndex].score = score;
+
+            localStorage.setItem("resultsList", JSON.stringify(resultsList));
+            recalculateTotals();
+            updateUI();
+            closeEditModal();
+            alert("ഫലം വിജയകരമായി പുതുക്കി!");
+        }
+
+        function deleteResult(index) {
+            if (confirm("ഈ ഫലം നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) {
+                resultsList.splice(index, 1);
+                localStorage.setItem("resultsList", JSON.stringify(resultsList));
+                recalculateTotals();
+                updateUI();
+            }
+        }
+
+        function captureAndDownload(elementId, fileName) {
+            const element = document.getElementById(elementId);
+            html2canvas(element, { scale: 2, useCORS: true }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        function downloadLastEventPoster() {
+            if (!lastEventTitle) {
+                alert("ഡൗൺലോഡ് ചെയ്യാൻ ആദ്യം ഒരു ഫലം സേവ് ചെയ്യുക.");
+                return;
+            }
+            captureAndDownload("single-result-poster", `Result_No_${lastItemNumber}_${lastEventTitle.replace(/\s+/g, '_')}.png`);
+        }
+
+        function downloadScoreboardPoster() {
+            captureAndDownload("scoreboard-capture", 'Milad_Fest_Scoreboard.png');
+        }
+
+        function downloadMarklistPoster() {
+            captureAndDownload("marklist-capture", 'Milad_Fest_Marklist.png');
+        }
+
+        function exportData() {
+            if (resultsList.length === 0) {
+                alert("എക്‌സ്‌പോർട്ട് ചെയ്യാൻ ഡാറ്റയൊന്നുമില്ല!");
+                return;
+            }
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+                totalSafa, totalMarwa, resultsList, lastItemNumber, lastEventTitle, lastEventRows
+            }, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `Milad_Fest_Backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    resultsList = imported.resultsList || [];
+                    lastItemNumber = imported.lastItemNumber || "";
+                    lastEventTitle = imported.lastEventTitle || "";
+                    lastEventRows = imported.lastEventRows || [];
+
+                    localStorage.setItem("resultsList", JSON.stringify(resultsList));
+                    localStorage.setItem("lastItemNumber", lastItemNumber);
+                    localStorage.setItem("lastEventTitle", lastEventTitle);
+                    localStorage.setItem("lastEventRows", JSON.stringify(lastEventRows));
+
+                    recalculateTotals();
+                    updateUI();
+                    alert("ബാക്കപ്പ് ഫയൽ വിജയകരമായി അപ്‌ലോഡ് ചെയ്തു!");
+                } catch(err) {
+                    alert("തെറ്റായ ഫയൽ ഫോർമാറ്റ് ആണ്!");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllData() {
+            const confirmReset = confirm("തീർച്ചയായും എല്ലാ വിവരങ്ങളും പോയിന്റുകളും ഡിലീറ്റ് ചെയ്യണമെന്നുണ്ടോ?");
+            if (confirmReset) {
+                localStorage.clear();
+                totalSafa = 0;
+                totalMarwa = 0;
+                resultsList = [];
+                lastItemNumber = "";
+                lastEventTitle = "";
+                lastEventRows = [];
+                updateUI();
+                alert("എല്ലാ വിവരങ്ങളും റീസെറ്റ് ചെയ്തു.");
+            }
+        }
+    </script>
+</body>
+</html>
